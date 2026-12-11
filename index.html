@@ -1,0 +1,385 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"><title>Ателье №7 — пошив и подгонка одежды в Красноярске</title>
+<meta name="description" content="Ателье №7: пошив по меркам, подгонка по фигуре, ремонт одежды. Красноярск, ул. Мира, 1. Цены от 300 ₽.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #332e2b;
+    --muted: #8a8078;
+    --line: #e9e0d9;
+    --paper: #fdfbf8;
+    --sand: #f7f2ec;
+    --rose: #faeef1;
+    --sage: #eef3ea;
+    --lav: #f1eef8;
+    --butter: #fbf4e6;
+    --accent: #8c7189;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", -apple-system, Roboto, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: min(1180px, 100%); margin: 0 auto; padding: 0 28px; }
+
+  /* шапка */
+  .top { border-bottom: 1px solid var(--line); }
+  .top-in { display: flex; align-items: center; gap: 28px; padding: 22px 0; }
+  .brand { font-size: 15px; letter-spacing: .18em; text-transform: uppercase; }
+  .brand b { font-weight: 600; }
+  .top nav { margin-left: auto; display: flex; gap: 26px; font-size: 15px; color: var(--muted); }
+  .top nav a { transition: color .2s; }
+  .top nav a:hover { color: var(--ink); }
+  .top .tel { font-size: 15px; border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+
+  /* первый экран */
+  .hero { padding: 86px 0 0; background: linear-gradient(180deg, #fdf8f2 0%, #f8eff2 46%, #faeef1 100%); }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; }
+  .eyebrow { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: 26px; }
+  h1 {
+    font-size: clamp(40px, 4.6vw, 62px);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -.02em;
+    margin-bottom: 26px;
+  }
+  .lead { color: var(--muted); font-size: 18px; max-width: 430px; }
+  .hero-actions { display: flex; gap: 26px; margin-top: 34px; align-items: center; }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff;
+    padding: 15px 28px; font-size: 15px; letter-spacing: .04em;
+    transition: opacity .2s;
+  }
+  .btn:hover { opacity: .82; }
+  .link { font-size: 15px; border-bottom: 1px solid var(--line); padding-bottom: 2px; color: var(--muted); }
+  .link:hover { border-color: var(--ink); color: var(--ink); }
+  .hero-shot { width: 100%; height: 520px; object-fit: cover; }
+
+  /* полоса цифр */
+  .facts { border: none; margin-top: 76px; background: linear-gradient(180deg, #faeef1 0%, #fbf4e6 100%); }
+  .facts-in { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .fact { padding: 28px 32px; border-right: 1px solid rgba(0,0,0,.06); }
+  .fact:last-child { border-right: none; }
+  .fact b { display: block; font-size: 26px; font-weight: 500; letter-spacing: -.01em; margin-bottom: 2px; }
+  .fact span { color: var(--muted); font-size: 15px; }
+
+  /* секции */
+  section { padding: 96px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 46px; }
+  h2 { font-size: 30px; font-weight: 500; letter-spacing: -.01em; }
+  .sec-head p { color: var(--muted); font-size: 16px; max-width: 380px; }
+
+  /* услуги */
+  .price-list { border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .row h3 { font-size: 18px; font-weight: 500; }
+  .row p { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .row b { font-size: 18px; font-weight: 500; white-space: nowrap; }
+  .hint { color: var(--muted); font-size: 15px; margin-top: 22px; }
+
+  /* галерея */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .gallery figure { overflow: hidden; background: var(--sand); }
+  .gallery img { width: 100%; height: 340px; object-fit: cover; transition: transform .6s ease; }
+  .gallery figure:hover img { transform: scale(1.03); }
+  .gallery figcaption { padding: 12px 2px 0; font-size: 14px; color: var(--muted); }
+
+  /* о нас */
+  .about { background: linear-gradient(180deg, #eef3ea 0%, #f1eef8 16%, #f1eef8 100%); }
+  #services { background: linear-gradient(180deg, #fbf4e6 0%, #faeef1 18%, #faeef1 100%); }
+  #works { background: linear-gradient(180deg, #faeef1 0%, #eef3ea 16%, #eef3ea 100%); }
+  #contacts { background: linear-gradient(180deg, #f1eef8 0%, #fbf4e6 14%, #fbf4e6 100%); }
+  .hero { position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; width: 520px; height: 520px; left: -180px; top: -120px;
+    background: radial-gradient(circle, #f7dfe8 0%, rgba(247,223,232,0) 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: ""; position: absolute; width: 460px; height: 460px; right: 40%; bottom: -220px;
+    background: radial-gradient(circle, #e2ecdc 0%, rgba(226,236,220,0) 70%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about img { width: 100%; height: 480px; object-fit: cover; }
+  .about p { color: var(--muted); margin-bottom: 16px; }
+  .about p:last-child { margin-bottom: 0; }
+
+  /* контакты */
+  .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .contacts h2 { margin-bottom: 22px; }
+  .tel-big { font-size: 32px; font-weight: 500; letter-spacing: -.01em; display: inline-block; margin-bottom: 18px; }
+  .tel-big:hover { opacity: .7; }
+  .info { color: var(--muted); font-size: 16px; }
+  .info div { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .info span:last-child { color: var(--ink); }
+  .map { background: var(--sand); min-height: 360px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; text-align: center; padding: 24px; }
+
+  /* футер */
+  footer { border-top: none; padding: 30px 0 44px; background: #fbf4e6; }
+  .foot { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+  .foot .right { margin-left: auto; }
+  .foot a { border-bottom: 1px solid var(--line); }
+  .foot a:hover { color: var(--ink); border-color: var(--ink); }
+
+  @media (max-width: 920px) {
+    .hero { padding-top: 52px; }
+    .hero-grid, .about-grid, .contacts { grid-template-columns: 1fr; gap: 34px; }
+    h1 { font-size: 36px; }
+    .hero-shot { height: 340px; }
+    .facts-in { grid-template-columns: 1fr; }
+    .fact { border-right: none; border-bottom: 1px solid var(--line); padding: 20px 4px; }
+    .fact:last-child { border-bottom: none; }
+    section { padding: 62px 0; }
+    .gallery { grid-template-columns: 1fr; }
+    .gallery img { height: 260px; }
+    .top nav { display: none; }
+    .about img { height: 320px; }
+    .sec-head { flex-direction: column; gap: 10px; }
+    .tel-big { font-size: 26px; }
+  }
+  /* ---------- улучшение: шрифты, фоновые слои, кнопки ---------- */
+  body {
+    font-family: "Manrope", "Segoe UI", -apple-system, Roboto, Arial, sans-serif;
+    position: relative;
+    background: #fdfbf8;
+  }
+  h1, h2, h3, .brand { font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
+
+  /* многослойный пастельный фон */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(760px 560px at 4% -10%, rgba(246, 208, 222, .62), transparent 66%),
+      radial-gradient(620px 520px at 98% 4%, rgba(214, 234, 206, .58), transparent 64%),
+      radial-gradient(680px 520px at 88% 46%, rgba(255, 226, 196, .5), transparent 64%),
+      radial-gradient(720px 560px at 8% 62%, rgba(206, 226, 240, .55), transparent 66%),
+      radial-gradient(760px 600px at 46% 106%, rgba(232, 224, 246, .6), transparent 64%),
+      radial-gradient(480px 420px at 62% 22%, rgba(255, 240, 214, .45), transparent 66%);
+  }
+  /* мягкая зернистость поверх */
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  header, main, footer { position: relative; z-index: 1; }
+
+  /* кнопки */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(180deg, #a2849c 0%, #83677f 100%);
+    border-radius: 999px; padding: 16px 30px; font-size: 15px; font-weight: 600;
+    letter-spacing: .02em;
+    box-shadow: 0 14px 30px -14px rgba(131, 103, 127, .85),
+                inset 0 1px 0 rgba(255, 255, 255, .28);
+    transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+  }
+  .btn::after { content: "→"; font-size: 16px; opacity: .8; transition: transform .22s ease; }
+  .btn:hover {
+    transform: translateY(-2px); filter: brightness(1.03);
+    box-shadow: 0 20px 38px -16px rgba(131, 103, 127, .95),
+                inset 0 1px 0 rgba(255, 255, 255, .34);
+  }
+  .btn:hover::after { transform: translateX(3px); }
+  .btn:active { transform: translateY(0); filter: brightness(.97); }
+  .btn:focus-visible { outline: 3px solid #c3a9be; outline-offset: 3px; }
+
+  .link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 22px; border-radius: 999px;
+    background: rgba(255, 255, 255, .7);
+    border: 1px solid #e6d9df; color: #6f5b6d;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .link:hover { background: #fff; border-color: #c3a9be; transform: translateY(-1px); color: #4f3f4d; }
+  .link { white-space: nowrap; }
+
+  .top .tel {
+    padding: 10px 18px; border-radius: 999px; border: 1px solid #e0d3da;
+    background: rgba(255, 255, 255, .72); transition: background .2s, border-color .2s;
+  }
+  .top .tel:hover { background: #fff; border-color: #c3a9be; }
+
+  /* карточки и фото */
+  .hero-shot { border-radius: 18px; box-shadow: 0 30px 60px -34px rgba(74, 58, 72, .55); }
+  .gallery figure { border-radius: 14px; box-shadow: 0 18px 40px -30px rgba(74, 58, 72, .5); }
+  .gallery img { border-radius: 14px; }
+  .about img { border-radius: 18px; box-shadow: 0 30px 60px -34px rgba(74, 58, 72, .5); }
+  .map { border-radius: 16px; border: 1px dashed #d9c9d1; background: rgba(255, 255, 255, .6); }
+  .fact b { font-family: "Cormorant Garamond", Georgia, serif; font-size: 34px; }
+  .row { transition: background .2s ease; }
+  .row:hover { background: rgba(255, 255, 255, .55); }
+  .row b { font-variant-numeric: tabular-nums; }
+  h1 { letter-spacing: -.015em; }
+
+  @media (max-width: 920px) {
+    .hero-actions { gap: 10px; flex-wrap: nowrap; }
+    .btn { padding: 15px 22px; font-size: 14px; }
+    .link { padding: 13px 16px; font-size: 14px; }
+    .hero-actions .btn::after { display: none; }
+  }
+  @media (max-width: 380px) {
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .btn, .link { justify-content: center; width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">Ателье <b>№7</b></div>
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#works">Работы</a>
+      <a href="#about">О мастерской</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="tel" href="tel:+73912000007">+7 391 200-00-07</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:0;">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Красноярск · с 2009 года</div>
+          <h1>Одежда<br>по вашей<br>фигуре</h1>
+          <p class="lead">Пошив по меркам, подгонка и ремонт. Аккуратно, в срок и без лишних слов.</p>
+          <div class="hero-actions">
+            <a class="btn" href="tel:+73912000007">Записаться</a>
+            <a class="link" href="#services">Услуги и цены</a>
+          </div>
+        </div>
+        <img class="hero-shot" src="img/hero.jpg" alt="Мастерская: швейная машинка, манекен и ткани у окна">
+      </div>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div class="wrap facts-in">
+      <div class="fact"><b>от 300 ₽</b><span>подшить, укоротить, починить</span></div>
+      <div class="fact"><b>1–3 дня</b><span>срок по договорённости</span></div>
+      <div class="fact"><b>15 лет</b><span>работаем в Красноярске</span></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Услуги и цены</h2>
+        <p>Стоимость называем до начала работы. Точная цена зависит от ткани и объёма.</p>
+      </div>
+      <div class="price-list">
+        <div class="row">
+          <div><h3>Подгонка по фигуре</h3><p>Брюки, юбки, платья, пиджаки — с примеркой</p></div>
+          <b>от 900 ₽</b>
+        </div>
+        <div class="row">
+          <div><h3>Подшить низ</h3><p>Брюки, джинсы, юбки, платья; с обработкой и утюжкой</p></div>
+          <b>от 300 ₽</b>
+        </div>
+        <div class="row">
+          <div><h3>Замена молнии</h3><p>Куртки, брюки, юбки, сумки</p></div>
+          <b>от 500 ₽</b>
+        </div>
+        <div class="row">
+          <div><h3>Ремонт одежды</h3><p>Швы, подкладка, карманы, мелкие починки</p></div>
+          <b>от 400 ₽</b>
+        </div>
+        <div class="row">
+          <div><h3>Пошив по меркам</h3><p>Индивидуальный пошив, срок — после примерки</p></div>
+          <b>от 3 500 ₽</b>
+        </div>
+      </div>
+      <p class="hint">Мелкий ремонт — от 100 ₽. Приносите вещь, посмотрим и скажем точно.</p>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Работы</h2>
+        <p>Фрагменты и детали: строчка, посадка, аккуратная обработка.</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="img/stitch.jpg" alt="Машинная строчка на льняной ткани"><figcaption>Обработка шва</figcaption></figure>
+        <figure><img src="img/mannequin.jpg" alt="Манекен с платьем в мастерской"><figcaption>Посадка по фигуре</figcaption></figure>
+        <figure><img src="img/detail.png" alt="Катушки ниток, ножницы и сантиметр"><figcaption>Подбор материалов</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <img src="img/hands.jpg" alt="Швея за работой: ткань, ножницы и нитки">
+      <div>
+        <div class="eyebrow">О мастерской</div>
+        <h2 style="margin-bottom:22px;">Тихая мастерская<br>на Мира</h2>
+        <p>Мы шьём и правим одежду пятнадцать лет. Берём не всё подряд, а то, что можем сделать хорошо: посадку по фигуре, замену фурнитуры, ремонт любимых вещей.</p>
+        <p>Работаем с тканями любой плотности — от шёлка до пальтовых. Если вещь сложная, скажем честно, прежде чем браться.</p>
+        <p>Приём без записи: приходите в рабочее время, посмотрим и назовём цену.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Контакты</h2>
+        <p>Красноярск, ул. Мира, 1. Вход со двора, второй этаж.</p>
+      </div>
+      <div class="contacts">
+        <div>
+          <a class="tel-big" href="tel:+73912000007">+7 391 200-00-07</a>
+          <div class="info">
+            <div><span>Адрес</span><span>ул. Мира, 1, 2 этаж</span></div>
+            <div><span>Пн – Пт</span><span>10:00 – 19:00</span></div>
+            <div><span>Суббота</span><span>10:00 – 16:00</span></div>
+            <div><span>Воскресенье</span><span>выходной</span></div>
+            <div><span>Почта</span><span>hello@atelier7.ru</span></div>
+          </div>
+        </div>
+        <div class="map">Карта проезда<br>(вставляется при запуске)</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Ателье №7 · Красноярск</span>
+    <a href="tel:+73912000007">+7 391 200-00-07</a>
+    <span class="right">Демо-сайт студии <a href="https://wyhahx.github.io/vlp-studio/" target="_blank" rel="noopener">LUVA</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
+
+
+
+
+
+
